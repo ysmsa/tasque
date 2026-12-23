@@ -1,5 +1,11 @@
 # Tasque
 
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/69dc7eee-cc10-43fc-83c4-27ecc51b6065" />
+
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/476bc558-b957-4bb5-92bd-053c19288c76" />
+
 **Local-first, offline-first, open-source personal management and productivity center.**
 
 Built with **Tauri 2 (Rust)**, **React 19**, **TypeScript**, **Vite 8**, and **SQLite** (`rusqlite`).
