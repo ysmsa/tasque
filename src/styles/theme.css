@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Design tokens
+   Every colour in the app is a CSS variable; switching `data-theme` on <html>
+   re-themes the whole UI. Custom themes (Phase 7) only need to override these.
+   ========================================================================== */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+
+  --sidebar-width: 248px;
+  --sidebar-width-collapsed: 72px;
+  --topbar-height: 60px;
+}
+
+/* ---------- Light palette (also the pre-hydration default) ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f4f5f8;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef0f4;
+  --color-surface-hover: #e9ecf1;
+
+  --color-text: #16191d;
+  --color-text-muted: #5f6b7a;
+  --color-text-faint: #8a94a3;
+
+  --color-border: #e1e5ea;
+  --color-border-strong: #cbd2db;
+
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #eef0ff;
+  --color-on-primary: #ffffff;
+  --color-accent: #0e7490;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdecec;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --ring: 0 0 0 3px rgba(79, 70, 229, 0.28);
+}
+
+/* ---------- Dark palette ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0e1116;
+  --color-bg-elevated: #161b22;
+  --color-surface: #161b22;
+  --color-surface-muted: #1d232c;
+  --color-surface-hover: #232a34;
+
+  --color-text: #e6edf3;
+  --color-text-muted: #9aa6b2;
+  --color-text-faint: #6e7b88;
+
+  --color-border: #2a323d;
+  --color-border-strong: #3a4552;
+
+  --color-primary: #8b93ff;
+  --color-primary-hover: #a5abff;
+  --color-primary-soft: #1e2340;
+  --color-on-primary: #0e1116;
+  --color-accent: #4cc2e0;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-danger-soft: #3a1d1d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --ring: 0 0 0 3px rgba(139, 147, 255, 0.35);
+}

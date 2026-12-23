@@ -1,0 +1,4 @@
+# pnpm 11 reads pnpm-specific settings from pnpm-workspace.yaml.
+# Flat node_modules: Vite 8 / Rolldown resolves transitive imports from the
+# symlinked package path, so hoisting must be visible at the top level.
+nodeLinker: hoisted
