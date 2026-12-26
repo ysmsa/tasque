@@ -14,6 +14,7 @@ import { api } from "../lib/api";
 import { errorMessage } from "../lib/errors";
 import { formatBytes, localeTag } from "../lib/format";
 import type { AppInfo, Language, ThemeMode } from "../lib/types";
+import { primaryNav } from "../navigation/navigation";
 import { useSettingsStore } from "../stores/settingsStore";
 
 const THEME_OPTIONS: { value: ThemeMode; labelKey: string; icon: typeof Sun }[] = [
@@ -132,6 +133,34 @@ export function Settings() {
           <CircleAlert size={14} aria-hidden="true" />
           {t("settings.autoSaved")}
         </p>
+      </SectionCard>
+
+      <SectionCard
+        title={t("settings.modulesSection")}
+        description={t("settings.modulesDescription")}
+      >
+        <div className="subtask-list">
+          {primaryNav
+            .filter((entry) => entry.key !== "dashboard")
+            .map((entry) => {
+              const visible = !settings.hiddenModules.includes(entry.key);
+              return (
+                <label key={entry.key} className="checkbox-inline">
+                  <input
+                    type="checkbox"
+                    checked={visible}
+                    onChange={(e) => {
+                      const next = e.target.checked
+                        ? settings.hiddenModules.filter((k) => k !== entry.key)
+                        : [...settings.hiddenModules, entry.key];
+                      void update({ hiddenModules: next });
+                    }}
+                  />
+                  <span>{t(entry.labelKey)}</span>
+                </label>
+              );
+            })}
+        </div>
       </SectionCard>
 
       <SectionCard title={t("settings.traySection")}>

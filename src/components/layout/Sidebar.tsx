@@ -36,7 +36,14 @@ function SideLink({ entry, collapsed }: { entry: NavEntry; collapsed: boolean })
 export function Sidebar() {
   const { t } = useTranslation();
   const collapsed = useSettingsStore((s) => s.settings.sidebarCollapsed);
+  const hiddenModules = useSettingsStore((s) => s.settings.hiddenModules);
   const update = useSettingsStore((s) => s.update);
+
+  const visibleNav = primaryNav.filter(
+    (entry) => entry.key === "dashboard" || !hiddenModules.includes(entry.key),
+  );
+  const planningNav = visibleNav.filter((entry) => entry.group === "planning");
+  const growthNav = visibleNav.filter((entry) => entry.group === "growth");
 
   return (
     <aside className={`sidebar${collapsed ? " sidebar--collapsed" : ""}`}>
@@ -53,10 +60,23 @@ export function Sidebar() {
       </div>
 
       <nav className="sidebar__nav" aria-label={t("nav.primary")}>
-        {!collapsed ? <span className="sidebar__section-label">{t("nav.workspace")}</span> : null}
-        {primaryNav.map((entry) => (
+        {!collapsed ? <span className="sidebar__section-label">{t("nav.groupPlanning")}</span> : null}
+        {planningNav.map((entry) => (
           <SideLink key={entry.key} entry={entry} collapsed={collapsed} />
         ))}
+
+        {growthNav.length > 0 ? (
+          <>
+            {!collapsed ? (
+              <span className="sidebar__section-label" style={{ marginTop: "8px" }}>
+                {t("nav.groupGrowth")}
+              </span>
+            ) : null}
+            {growthNav.map((entry) => (
+              <SideLink key={entry.key} entry={entry} collapsed={collapsed} />
+            ))}
+          </>
+        ) : null}
       </nav>
 
       <div className="sidebar__footer">

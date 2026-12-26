@@ -15,6 +15,8 @@ const en = {
   nav: {
     primary: "Primary navigation",
     workspace: "Workspace",
+    groupPlanning: "Planning",
+    groupGrowth: "Knowledge & Growth",
     dashboard: "Dashboard",
     tasks: "Tasks",
     calendar: "Calendar",
@@ -89,6 +91,8 @@ const en = {
     infoFailed: "Could not load system information.",
     aboutTagline: "Local-first, offline-first, open source.",
     traySection: "Desktop & Tray",
+    modulesSection: "Visible modules",
+    modulesDescription: "Hide modules you don't use to keep the sidebar clean.",
     minimizeToTray: "Keep running in system tray when closed",
     minimizeToTrayHint: "Allows background reminders to keep firing when the window is closed.",
   },
@@ -348,6 +352,10 @@ const en = {
     delete: "Delete",
     deleteConfirm: "Delete this schedule block?",
     emptyDay: "No blocks scheduled",
+    relatedTitle: "Related tasks & notes",
+    createTaskFromBlock: "Create task",
+    createNoteFromBlock: "Create note",
+    createdNotice: "Created!",
     types: {
       study: "Study",
       work: "Work",

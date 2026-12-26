@@ -17,6 +17,8 @@ const tr: typeof en = {
   nav: {
     primary: "Ana gezinme",
     workspace: "Çalışma Alanı",
+    groupPlanning: "Planlama",
+    groupGrowth: "Bilgi ve Gelişim",
     dashboard: "Kontrol Paneli",
     tasks: "Görevler",
     calendar: "Takvim",
@@ -116,6 +118,8 @@ const tr: typeof en = {
     infoFailed: "Sistem bilgisi yüklenemedi.",
     aboutTagline: "Yerel öncelikli, çevrimdışı öncelikli, açık kaynak.",
     traySection: "Masaüstü ve Sistem Tepsisi",
+    modulesSection: "Görünür modüller",
+    modulesDescription: "Kenar çubuğunu sade tutmak için kullanmadığın modülleri gizle.",
     minimizeToTray: "Pencere kapatıldığında sistem tepsisinde çalışmaya devam et",
     minimizeToTrayHint: "Pencere kapalıyken arka plan hatırlatıcılarının çalışmasını sağlar.",
   },
@@ -350,6 +354,10 @@ const tr: typeof en = {
     delete: "Sil",
     deleteConfirm: "Bu program bloğu silinsin mi?",
     emptyDay: "Planlanmış blok yok",
+    relatedTitle: "İlgili görevler ve notlar",
+    createTaskFromBlock: "Görev oluştur",
+    createNoteFromBlock: "Not oluştur",
+    createdNotice: "Oluşturuldu!",
     types: {
       study: "Ders",
       work: "İş",

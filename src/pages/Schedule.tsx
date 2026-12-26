@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Clock, MapPin, Plus, Trash2, TriangleAlert, X } from "lucide-react";
+import { Clock, ListTodo, MapPin, NotebookPen, Plus, Trash2, TriangleAlert, X } from "lucide-react";
 import { Badge, PageHeader, StatCard } from "../components/ui/primitives";
 import type { ScheduleBlock, ScheduleBlockType } from "../lib/types";
+import { useNoteStore } from "../stores/noteStore";
 import { useScheduleStore } from "../stores/scheduleStore";
+import { useTaskStore } from "../stores/taskStore";
 
 const BLOCK_TYPES: ScheduleBlockType[] = ["study", "work", "focus", "break", "other"];
 const COLORS = ["#4f46e5", "#0e7490", "#15803d", "#b45309", "#b91c1c", "#7c3aed"];
@@ -19,6 +21,9 @@ export function Schedule() {
   const { t } = useTranslation();
   const { blocks, loading, runtimeAvailable, loadAll, createBlock, updateBlock, deleteBlock } =
     useScheduleStore();
+  const { tasks, loadAll: loadTasks, createTask } = useTaskStore();
+  const { notes, loadAll: loadNotes, createNote } = useNoteStore();
+  const [quickCreated, setQuickCreated] = useState(false);
 
   const [typeFilter, setTypeFilter] = useState<ScheduleBlockType | "all">("all");
   const [modalOpen, setModalOpen] = useState(false);
@@ -35,7 +40,9 @@ export function Schedule() {
 
   useEffect(() => {
     void loadAll();
-  }, [loadAll]);
+    void loadTasks();
+    void loadNotes();
+  }, [loadAll, loadTasks, loadNotes]);
 
   const weekdays = t("calendar.weekdays", { returnObjects: true }) as string[];
   const todayIsoWeekday = ((new Date().getDay() + 6) % 7) + 1;
@@ -82,7 +89,39 @@ export function Schedule() {
     setBlockType(block.blockType);
     setColor(block.color);
     setLocation(block.location);
+    setQuickCreated(false);
     setModalOpen(true);
+  };
+
+  const relatedItems = useMemo(() => {
+    if (!editing) return { tasks: [], notes: [] };
+    const needle = editing.title.trim().toLowerCase();
+    if (!needle) return { tasks: [], notes: [] };
+    return {
+      tasks: tasks
+        .filter((task) => `${task.title} ${task.description}`.toLowerCase().includes(needle))
+        .slice(0, 4),
+      notes: notes
+        .filter((note) => `${note.title} ${note.content}`.toLowerCase().includes(needle))
+        .slice(0, 4),
+    };
+  }, [editing, tasks, notes]);
+
+  const handleQuickCreateTask = async () => {
+    if (!editing) return;
+    const taskTitle = editing.topic ? `${editing.title}: ${editing.topic}` : editing.title;
+    await createTask({ title: taskTitle, startTime: editing.startTime, endTime: editing.endTime });
+    setQuickCreated(true);
+  };
+
+  const handleQuickCreateNote = async () => {
+    if (!editing) return;
+    const noteTitle = editing.topic ? `${editing.title} — ${editing.topic}` : editing.title;
+    await createNote({
+      title: noteTitle,
+      content: `# ${noteTitle}\n\n- **${editing.startTime} – ${editing.endTime}**\n`,
+    });
+    setQuickCreated(true);
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -357,6 +396,43 @@ export function Schedule() {
                   ))}
                 </div>
               </div>
+
+              {editing ? (
+                <div className="subtasks-panel">
+                  <div className="kanban-col__head" style={{ marginBottom: "8px" }}>
+                    <h3 style={{ margin: 0 }}>{t("schedule.relatedTitle")}</h3>
+                    {quickCreated ? <Badge tone="success">{t("schedule.createdNotice")}</Badge> : null}
+                  </div>
+                  <div className="inline-form" style={{ marginBottom: "8px" }}>
+                    <button
+                      type="button"
+                      className="button"
+                      onClick={() => void handleQuickCreateTask()}
+                    >
+                      <ListTodo size={14} aria-hidden="true" />
+                      {t("schedule.createTaskFromBlock")}
+                    </button>
+                    <button
+                      type="button"
+                      className="button"
+                      onClick={() => void handleQuickCreateNote()}
+                    >
+                      <NotebookPen size={14} aria-hidden="true" />
+                      {t("schedule.createNoteFromBlock")}
+                    </button>
+                  </div>
+                  <div className="category-chips">
+                    {relatedItems.tasks.map((task) => (
+                      <Badge key={task.id} tone="accent">
+                        {task.title}
+                      </Badge>
+                    ))}
+                    {relatedItems.notes.map((note) => (
+                      <Badge key={note.id}>{note.title}</Badge>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="modal__foot">
                 {editing ? (

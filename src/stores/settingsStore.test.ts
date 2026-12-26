@@ -17,6 +17,7 @@ const persisted: AppSettings = {
   language: "en",
   sidebarCollapsed: true,
   minimizeToTray: false,
+  hiddenModules: ["learn"],
 };
 
 describe("settingsStore", () => {

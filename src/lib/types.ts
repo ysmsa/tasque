@@ -8,6 +8,7 @@ export interface AppSettings {
   language: Language;
   sidebarCollapsed: boolean;
   minimizeToTray: boolean;
+  hiddenModules: string[];
 }
 
 /** Mirrors `AppInfo` in `src-tauri/src/commands/app.rs`. */
@@ -24,6 +25,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   language: "tr",
   sidebarCollapsed: false,
   minimizeToTray: true,
+  hiddenModules: [],
 };
 
 /*──────────────────────────── Phase 2: Task Management ────────────────────────*/

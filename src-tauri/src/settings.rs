@@ -31,6 +31,7 @@ pub struct AppSettings {
     pub language: Language,
     pub sidebar_collapsed: bool,
     pub minimize_to_tray: bool,
+    pub hidden_modules: Vec<String>,
 }
 
 impl Default for AppSettings {
@@ -40,6 +41,7 @@ impl Default for AppSettings {
             language: Language::Tr,
             sidebar_collapsed: false,
             minimize_to_tray: true,
+            hidden_modules: Vec::new(),
         }
     }
 }
@@ -95,6 +97,12 @@ pub fn load(conn: &Connection) -> AppSettings {
         settings.minimize_to_tray = matches!(raw.as_str(), "true" | "1");
     }
 
+    if let Some(raw) = get_raw(conn, "hidden_modules") {
+        if let Ok(list) = serde_json::from_str::<Vec<String>>(&raw) {
+            settings.hidden_modules = list;
+        }
+    }
+
     settings
 }
 
@@ -102,11 +110,13 @@ pub fn load(conn: &Connection) -> AppSettings {
 pub fn save(conn: &mut Connection, settings: &AppSettings) -> rusqlite::Result<()> {
     let tx = conn.transaction()?;
 
-    let entries: [(&str, String); 4] = [
+    let hidden_json = serde_json::to_string(&settings.hidden_modules).unwrap_or_else(|_| "[]".to_string());
+    let entries: [(&str, String); 5] = [
         ("theme", theme_key(settings.theme).to_string()),
         ("language", language_key(settings.language).to_string()),
         ("sidebar_collapsed", settings.sidebar_collapsed.to_string()),
         ("minimize_to_tray", settings.minimize_to_tray.to_string()),
+        ("hidden_modules", hidden_json),
     ];
 
     for (key, value) in entries {
@@ -134,6 +144,7 @@ mod tests {
         assert_eq!(loaded.language, Language::Tr);
         assert!(!loaded.sidebar_collapsed);
         assert!(loaded.minimize_to_tray);
+        assert!(loaded.hidden_modules.is_empty());
     }
 
     #[test]
@@ -144,6 +155,7 @@ mod tests {
             language: Language::En,
             sidebar_collapsed: true,
             minimize_to_tray: false,
+            hidden_modules: vec!["automation".to_string(), "learn".to_string()],
         };
         save(&mut conn, &wanted).unwrap();
         assert_eq!(load(&conn), wanted);
@@ -158,6 +170,7 @@ mod tests {
             language: Language::En,
             sidebar_collapsed: true,
             minimize_to_tray: false,
+            hidden_modules: vec!["habits".to_string()],
         };
         save(&mut conn, &wanted).unwrap();
 
@@ -165,7 +178,7 @@ mod tests {
         let row_count: i64 = conn
             .query_row("SELECT COUNT(*) FROM settings", [], |row| row.get(0))
             .unwrap();
-        assert_eq!(row_count, 4);
+        assert_eq!(row_count, 5);
     }
 
     #[test]

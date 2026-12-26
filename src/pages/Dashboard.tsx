@@ -22,6 +22,7 @@ import { formatBytes, localeTag } from "../lib/format";
 import { toIsoDate } from "../lib/taskViews";
 import type { AppInfo } from "../lib/types";
 import { primaryNav } from "../navigation/navigation";
+import { useSettingsStore } from "../stores/settingsStore";
 import { useTaskStore } from "../stores/taskStore";
 
 export function Dashboard() {
@@ -32,6 +33,7 @@ export function Dashboard() {
 
   const { tasks, allReminders, runtimeAvailable, loadAll, snoozeReminder, dismissReminder } =
     useTaskStore();
+  const hiddenModules = useSettingsStore((s) => s.settings.hiddenModules);
 
   const loadInfo = useCallback(async () => {
     setLoading(true);
@@ -227,7 +229,7 @@ export function Dashboard() {
         </div>
         <div className="module-grid">
           {primaryNav
-            .filter((entry) => entry.key !== "dashboard")
+            .filter((entry) => entry.key !== "dashboard" && !hiddenModules.includes(entry.key))
             .map((entry) => {
               const Icon = entry.icon;
               return (
