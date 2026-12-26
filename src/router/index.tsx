@@ -4,7 +4,9 @@ import { ModulePlaceholder } from "../components/ModulePlaceholder";
 import { moduleEntries } from "../navigation/navigation";
 import { Calendar } from "../pages/Calendar";
 import { Dashboard } from "../pages/Dashboard";
+import { Habits } from "../pages/Habits";
 import { NotFound } from "../pages/NotFound";
+import { Notes } from "../pages/Notes";
 import { Settings } from "../pages/Settings";
 import { Tasks } from "../pages/Tasks";
 
@@ -20,8 +22,16 @@ export const router = createHashRouter([
       { index: true, element: <Dashboard /> },
       { path: "tasks", element: <Tasks /> },
       { path: "calendar", element: <Calendar /> },
+      { path: "notes", element: <Notes /> },
+      { path: "habits", element: <Habits /> },
       ...moduleEntries
-        .filter((entry) => entry.key !== "tasks" && entry.key !== "calendar")
+        .filter(
+          (entry) =>
+            entry.key !== "tasks" &&
+            entry.key !== "calendar" &&
+            entry.key !== "notes" &&
+            entry.key !== "habits",
+        )
         .map((entry) => ({
           path: entry.path.replace(/^\//, ""),
           element: <ModulePlaceholder entry={entry} />,

@@ -11,6 +11,7 @@ import type {
   TaskStatus,
 } from "../../lib/types";
 import { useTaskStore } from "../../stores/taskStore";
+import { useNoteStore } from "../../stores/noteStore";
 
 const STATUS_ORDER: TaskStatus[] = ["todo", "in_progress", "completed", "archived"];
 const PRIORITY_ORDER: TaskPriority[] = ["low", "medium", "high", "critical"];
@@ -44,6 +45,7 @@ interface TaskFormState {
   categoryId: string;
   estimatedDuration: string;
   actualDuration: string;
+  linkedNoteIds: string[];
 }
 
 function initialForm(task: Task | null, defaultDueDate?: string): TaskFormState {
@@ -60,6 +62,7 @@ function initialForm(task: Task | null, defaultDueDate?: string): TaskFormState 
       categoryId: "",
       estimatedDuration: "0",
       actualDuration: "0",
+      linkedNoteIds: [],
     };
   }
   return {
@@ -74,6 +77,7 @@ function initialForm(task: Task | null, defaultDueDate?: string): TaskFormState 
     categoryId: task.categoryId ?? "",
     estimatedDuration: String(task.estimatedDuration ?? 0),
     actualDuration: String(task.actualDuration ?? 0),
+    linkedNoteIds: task.linkedNoteIds ?? [],
   };
 }
 
@@ -109,6 +113,7 @@ export function TaskEditorModal({
     saveRecurrenceRule,
     deleteRecurrenceRule,
   } = useTaskStore();
+  const { notes, loadAll: loadNotes } = useNoteStore();
 
   const [tab, setTab] = useState<EditorTab>("general");
   const [form, setForm] = useState<TaskFormState>(() => initialForm(task, defaultDueDate));
@@ -142,7 +147,8 @@ export function TaskEditorModal({
     if (task) {
       void loadTaskDetails(task.id);
     }
-  }, [open, task, defaultDueDate, loadTaskDetails]);
+    void loadNotes();
+  }, [open, task, defaultDueDate, loadTaskDetails, loadNotes]);
 
   useEffect(() => {
     if (!existingRule) {
@@ -191,6 +197,7 @@ export function TaskEditorModal({
           categoryId: form.categoryId || undefined,
           estimatedDuration,
           actualDuration,
+          linkedNoteIds: form.linkedNoteIds,
         });
       } else {
         await createTask({
@@ -205,6 +212,7 @@ export function TaskEditorModal({
           categoryId: form.categoryId || null,
           estimatedDuration,
           actualDuration,
+          linkedNoteIds: form.linkedNoteIds,
         });
       }
       onClose();
@@ -398,6 +406,36 @@ export function TaskEditorModal({
                   </div>
                 </div>
               ) : null}
+
+              <div className="field">
+                <span>{t("tasks.linkedNotesLabel")}</span>
+                {notes.length === 0 ? (
+                  <p className="muted-text">{t("tasks.noLinkedNotes")}</p>
+                ) : (
+                  <div className="category-chips">
+                    {notes.map((n) => {
+                      const active = form.linkedNoteIds.includes(n.id);
+                      return (
+                        <button
+                          key={n.id}
+                          type="button"
+                          className={`tag-chip${active ? " tag-chip--active" : ""}`}
+                          onClick={() =>
+                            setForm((f) => ({
+                              ...f,
+                              linkedNoteIds: active
+                                ? f.linkedNoteIds.filter((id) => id !== n.id)
+                                : [...f.linkedNoteIds, n.id],
+                            }))
+                          }
+                        >
+                          {n.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </>
           ) : null}
 

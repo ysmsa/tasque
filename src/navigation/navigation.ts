@@ -24,9 +24,9 @@ export const primaryNav: NavEntry[] = [
   { key: "dashboard", path: "/", labelKey: "nav.dashboard", icon: LayoutDashboard },
   { key: "tasks", path: "/tasks", labelKey: "nav.tasks", icon: ListTodo },
   { key: "calendar", path: "/calendar", labelKey: "nav.calendar", icon: CalendarDays },
-  { key: "notes", path: "/notes", labelKey: "nav.notes", icon: NotebookPen, phase: 3 },
+  { key: "notes", path: "/notes", labelKey: "nav.notes", icon: NotebookPen },
   { key: "learn", path: "/learn", labelKey: "nav.learn", icon: GraduationCap, phase: 4 },
-  { key: "habits", path: "/habits", labelKey: "nav.habits", icon: Target, phase: 3 },
+  { key: "habits", path: "/habits", labelKey: "nav.habits", icon: Target },
   { key: "automation", path: "/automation", labelKey: "nav.automation", icon: Workflow, phase: 5 },
 ];
 

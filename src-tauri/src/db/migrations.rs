@@ -8,7 +8,7 @@
 use rusqlite::Connection;
 
 /// Highest schema version understood by this build of Tasque.
-pub const SCHEMA_VERSION: u32 = 3;
+pub const SCHEMA_VERSION: u32 = 4;
 
 /// Migration 1 — the Phase 1 foundation.
 ///
@@ -122,10 +122,96 @@ CREATE INDEX IF NOT EXISTS idx_subtasks_task_id ON subtasks(task_id);
 CREATE INDEX IF NOT EXISTS idx_notification_log_fired_at ON notification_log(fired_at DESC);
 "#;
 
+/// Migration 4 — Phase 3: Notes (with FTS5 + backlinks) and Habits.
+const MIGRATION_4: &str = r#"
+CREATE TABLE IF NOT EXISTS note_folders (
+    id         TEXT PRIMARY KEY NOT NULL,
+    name       TEXT NOT NULL,
+    parent_id  TEXT REFERENCES note_folders(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS notes (
+    id              TEXT PRIMARY KEY NOT NULL,
+    folder_id       TEXT REFERENCES note_folders(id) ON DELETE SET NULL,
+    title           TEXT NOT NULL,
+    content         TEXT NOT NULL DEFAULT '',
+    tags            TEXT NOT NULL DEFAULT '[]',
+    is_daily        INTEGER NOT NULL DEFAULT 0,
+    daily_date      TEXT,
+    attachments     TEXT NOT NULL DEFAULT '[]',
+    linked_task_ids TEXT NOT NULL DEFAULT '[]',
+    created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS note_links (
+    source_note_id TEXT NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    target_note_id TEXT NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    PRIMARY KEY (source_note_id, target_note_id)
+) WITHOUT ROWID;
+
+CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts USING fts5(
+    title,
+    content,
+    tags,
+    content='notes',
+    content_rowid='rowid'
+);
+
+CREATE TRIGGER IF NOT EXISTS notes_ai AFTER INSERT ON notes BEGIN
+    INSERT INTO notes_fts(rowid, title, content, tags)
+    VALUES (new.rowid, new.title, new.content, new.tags);
+END;
+
+CREATE TRIGGER IF NOT EXISTS notes_ad AFTER DELETE ON notes BEGIN
+    INSERT INTO notes_fts(notes_fts, rowid, title, content, tags)
+    VALUES ('delete', old.rowid, old.title, old.content, old.tags);
+END;
+
+CREATE TRIGGER IF NOT EXISTS notes_au AFTER UPDATE ON notes BEGIN
+    INSERT INTO notes_fts(notes_fts, rowid, title, content, tags)
+    VALUES ('delete', old.rowid, old.title, old.content, old.tags);
+    INSERT INTO notes_fts(rowid, title, content, tags)
+    VALUES (new.rowid, new.title, new.content, new.tags);
+END;
+
+CREATE TABLE IF NOT EXISTS habits (
+    id                TEXT PRIMARY KEY NOT NULL,
+    name              TEXT NOT NULL,
+    description       TEXT NOT NULL DEFAULT '',
+    color             TEXT NOT NULL DEFAULT '#4f46e5',
+    frequency         TEXT NOT NULL DEFAULT 'daily',
+    target_per_period INTEGER NOT NULL DEFAULT 1,
+    unit              TEXT NOT NULL DEFAULT '',
+    archived          INTEGER NOT NULL DEFAULT 0,
+    created_at        TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS habit_logs (
+    id         TEXT PRIMARY KEY NOT NULL,
+    habit_id   TEXT NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
+    log_date   TEXT NOT NULL,
+    count      INTEGER NOT NULL DEFAULT 1,
+    note       TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (habit_id, log_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_notes_folder ON notes(folder_id);
+CREATE INDEX IF NOT EXISTS idx_notes_daily_date ON notes(daily_date);
+CREATE INDEX IF NOT EXISTS idx_habit_logs_habit_date ON habit_logs(habit_id, log_date);
+"#;
+
 /// Ordered `(target_version, sql)` pairs. Append entries for new phases and
 /// never edit a migration that has already shipped.
 fn migrations() -> &'static [(u32, &'static str)] {
-    &[(1, MIGRATION_1), (2, MIGRATION_2), (3, MIGRATION_3)]
+    &[
+        (1, MIGRATION_1),
+        (2, MIGRATION_2),
+        (3, MIGRATION_3),
+        (4, MIGRATION_4),
+    ]
 }
 
 /// Reads the schema version recorded in the database file.

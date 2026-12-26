@@ -9,6 +9,12 @@ import type {
   CreateSubtaskInput,
   CreateTagInput,
   CreateTaskInput,
+  Habit,
+  HabitLog,
+  HabitWithStats,
+  Note,
+  NoteFolder,
+  NoteSummary,
   NotificationLogEntry,
   RecurrenceRule,
   Reminder,
@@ -103,4 +109,50 @@ export const api = {
     repeatUntilDone: boolean;
   }) => call<void>("update_recurrence_rule_command", { input }),
   deleteRecurrenceRule: (id: string) => call<void>("delete_recurrence_rule_command", { id }),
+
+  /*──────────────────────────── Notes & Knowledge Base ────────────────────────────*/
+  createNoteFolder: (name: string, parentId?: string | null) =>
+    call<NoteFolder>("create_note_folder_command", { input: { name, parentId: parentId ?? null } }),
+  listNoteFolders: () => call<NoteFolder[]>("list_note_folders_command", {}),
+  deleteNoteFolder: (id: string) => call<void>("delete_note_folder_command", { id }),
+
+  createNote: (input: {
+    folderId?: string | null;
+    title: string;
+    content?: string;
+    tags?: string[];
+    linkedTaskIds?: string[];
+  }) => call<Note>("create_note_command", { input }),
+  listNotes: () => call<Note[]>("list_notes_command", {}),
+  updateNote: (input: {
+    id: string;
+    folderId?: string | null;
+    clearFolder?: boolean;
+    title?: string;
+    content?: string;
+    tags?: string[];
+    linkedTaskIds?: string[];
+  }) => call<Note>("update_note_command", { input }),
+  deleteNote: (id: string) => call<void>("delete_note_command", { id }),
+  getOrCreateDailyNote: (dateIso: string) =>
+    call<Note>("get_or_create_daily_note_command", { dateIso }),
+  searchNotes: (query: string) => call<Note[]>("search_notes_command", { query }),
+  listNoteBacklinks: (noteId: string) =>
+    call<NoteSummary[]>("list_note_backlinks_command", { noteId }),
+
+  /*──────────────────────────── Habits ────────────────────────────*/
+  createHabit: (input: {
+    name: string;
+    description?: string;
+    color?: string;
+    frequency?: string;
+    targetPerPeriod?: number;
+    unit?: string;
+  }) => call<Habit>("create_habit_command", { input }),
+  updateHabit: (input: Habit) => call<Habit>("update_habit_command", { input }),
+  deleteHabit: (id: string) => call<void>("delete_habit_command", { id }),
+  listHabits: (todayIso: string, includeArchived = false) =>
+    call<HabitWithStats[]>("list_habits_command", { todayIso, includeArchived }),
+  logHabit: (habitId: string, logDate: string, count: number, note = "") =>
+    call<HabitLog>("log_habit_command", { habitId, logDate, count, note }),
 };

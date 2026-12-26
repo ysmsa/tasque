@@ -1,17 +1,11 @@
 # Tasque
 
-
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/69dc7eee-cc10-43fc-83c4-27ecc51b6065" />
-
-
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/476bc558-b957-4bb5-92bd-053c19288c76" />
-
 **Local-first, offline-first, open-source personal management and productivity center.**
 
 Built with **Tauri 2 (Rust)**, **React 19**, **TypeScript**, **Vite 8**, and **SQLite** (`rusqlite`).
 All data is stored exclusively in a local SQLite database on your device.
 
-> **Status:** Phase 1 (Foundation) is complete and Phase 2 (Tasks & Calendar MVP) is wired up with a working Rust persistence layer and React UI.
+> **Status:** Phase 1 (Foundation), Phase 2 (Tasks, Calendar, Tray & Reminders), and Phase 3 (Markdown Notes with FTS5/Backlinks & Habits) are implemented.
 
 ---
 
@@ -20,15 +14,16 @@ All data is stored exclusively in a local SQLite database on your device.
 | Module | Status |
 | --- | --- |
 | Tauri 2 + React + TypeScript + Vite shell | ✅ |
-| SQLite database with versioned migrations (`PRAGMA user_version`) | ✅ |
+| SQLite database with versioned migrations (`PRAGMA user_version` v4) | ✅ |
 | Theme system (Light / Dark / System) with persistence | ✅ |
 | i18n (Türkçe / English) | ✅ |
-| Dashboard with live system & database metrics | ✅ |
-| Settings page (theme, language, sidebar state) | ✅ |
-| **Tasks** (List & Kanban views, CRUD, priorities, statuses, categories, subtasks, filters) | ✅ MVP |
-| **Calendar** (monthly grid by due date, day detail, quick task creation) | ✅ MVP |
-| Rust backend commands for Reminders, Tags & Recurrence Rules | 🚧 Backend ready |
-| Notes (Markdown + FTS5) & Habits | ⏳ Phase 3 |
+| Dashboard with live system, task & reminder metrics | ✅ |
+| Settings page (theme, language, sidebar state, minimize-to-tray) | ✅ |
+| **Tasks** (List, Kanban drag-drop, Eisenhower Matrix, Timeline, Subtasks, Tags, Recurrence) | ✅ |
+| **Reminders & System Tray** (Background scheduler, Windows Toast, Modal/Sound/Fullscreen, Snooze, Log) | ✅ |
+| **Calendar** (Month / Week / Day views, drag-drop rescheduling, filters) | ✅ |
+| **Notes** (Markdown editor + live preview, folders, daily notes, templates, FTS5 search, `[[wiki-links]]` backlinks, task links) | ✅ |
+| **Habits** (Daily/weekly habits, streak tracking, 28-day activity grid) | ✅ |
 | Learn (FSRS spaced repetition) | ⏳ Phase 4 |
 | Visual Automation Engine | ⏳ Phase 5 |
 | Daily Info Widgets | ⏳ Phase 6 |

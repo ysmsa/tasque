@@ -208,3 +208,62 @@ export interface CreateRecurrenceRuleInput {
 
 export const DEFAULT_PRIORITY: TaskPriority = "medium";
 export const DEFAULT_STATUS: TaskStatus = "todo";
+
+/*──────────────────────────── Phase 3: Notes & Habits ────────────────────────*/
+
+export interface NoteFolder {
+  id: string;
+  name: string;
+  parentId: string | null;
+  createdAt: string;
+}
+
+export interface Note {
+  id: string;
+  folderId: string | null;
+  title: string;
+  content: string;
+  tags: string[];
+  isDaily: boolean;
+  dailyDate: string | null;
+  attachments: string[];
+  linkedTaskIds: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NoteSummary {
+  id: string;
+  title: string;
+}
+
+export type HabitFrequency = "daily" | "weekly";
+
+export interface Habit {
+  id: string;
+  name: string;
+  description: string;
+  color: string;
+  frequency: HabitFrequency;
+  targetPerPeriod: number;
+  unit: string;
+  archived: boolean;
+  createdAt: string;
+}
+
+export interface HabitLog {
+  id: string;
+  habitId: string;
+  logDate: string;
+  count: number;
+  note: string;
+  createdAt: string;
+}
+
+export interface HabitWithStats {
+  habit: Habit;
+  todayCount: number;
+  currentStreak: number;
+  bestStreak: number;
+  logs: HabitLog[];
+}

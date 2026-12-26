@@ -6,6 +6,8 @@
 
 mod commands;
 mod db;
+mod habits;
+mod notes;
 mod recurrence;
 mod reminders;
 mod settings;
@@ -139,6 +141,21 @@ pub fn run() {
             commands::tasks::list_recurrence_rules_command,
             commands::tasks::update_recurrence_rule_command,
             commands::tasks::delete_recurrence_rule_command,
+            commands::notes::create_note_folder_command,
+            commands::notes::list_note_folders_command,
+            commands::notes::delete_note_folder_command,
+            commands::notes::create_note_command,
+            commands::notes::list_notes_command,
+            commands::notes::update_note_command,
+            commands::notes::delete_note_command,
+            commands::notes::get_or_create_daily_note_command,
+            commands::notes::search_notes_command,
+            commands::notes::list_note_backlinks_command,
+            commands::habits::create_habit_command,
+            commands::habits::update_habit_command,
+            commands::habits::delete_habit_command,
+            commands::habits::list_habits_command,
+            commands::habits::log_habit_command,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
