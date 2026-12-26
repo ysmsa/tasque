@@ -8,7 +8,7 @@
 use rusqlite::Connection;
 
 /// Highest schema version understood by this build of Tasque.
-pub const SCHEMA_VERSION: u32 = 4;
+pub const SCHEMA_VERSION: u32 = 5;
 
 /// Migration 1 — the Phase 1 foundation.
 ///
@@ -203,6 +203,24 @@ CREATE INDEX IF NOT EXISTS idx_notes_daily_date ON notes(daily_date);
 CREATE INDEX IF NOT EXISTS idx_habit_logs_habit_date ON habit_logs(habit_id, log_date);
 "#;
 
+/// Migration 5 — Working / Study Schedule blocks.
+const MIGRATION_5: &str = r#"
+CREATE TABLE IF NOT EXISTS schedule_blocks (
+    id          TEXT PRIMARY KEY NOT NULL,
+    day_of_week INTEGER NOT NULL,
+    start_time  TEXT NOT NULL,
+    end_time    TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    topic       TEXT NOT NULL DEFAULT '',
+    block_type  TEXT NOT NULL DEFAULT 'study',
+    color       TEXT NOT NULL DEFAULT '#4f46e5',
+    location    TEXT NOT NULL DEFAULT '',
+    created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_schedule_day_time ON schedule_blocks(day_of_week, start_time);
+"#;
+
 /// Ordered `(target_version, sql)` pairs. Append entries for new phases and
 /// never edit a migration that has already shipped.
 fn migrations() -> &'static [(u32, &'static str)] {
@@ -211,6 +229,7 @@ fn migrations() -> &'static [(u32, &'static str)] {
         (2, MIGRATION_2),
         (3, MIGRATION_3),
         (4, MIGRATION_4),
+        (5, MIGRATION_5),
     ]
 }
 

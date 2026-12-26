@@ -7,6 +7,7 @@ import { Dashboard } from "../pages/Dashboard";
 import { Habits } from "../pages/Habits";
 import { NotFound } from "../pages/NotFound";
 import { Notes } from "../pages/Notes";
+import { Schedule } from "../pages/Schedule";
 import { Settings } from "../pages/Settings";
 import { Tasks } from "../pages/Tasks";
 
@@ -22,6 +23,7 @@ export const router = createHashRouter([
       { index: true, element: <Dashboard /> },
       { path: "tasks", element: <Tasks /> },
       { path: "calendar", element: <Calendar /> },
+      { path: "schedule", element: <Schedule /> },
       { path: "notes", element: <Notes /> },
       { path: "habits", element: <Habits /> },
       ...moduleEntries

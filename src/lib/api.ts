@@ -16,6 +16,7 @@ import type {
   NoteFolder,
   NoteSummary,
   NotificationLogEntry,
+  ScheduleBlock,
   RecurrenceRule,
   Reminder,
   Subtask,
@@ -155,4 +156,20 @@ export const api = {
     call<HabitWithStats[]>("list_habits_command", { todayIso, includeArchived }),
   logHabit: (habitId: string, logDate: string, count: number, note = "") =>
     call<HabitLog>("log_habit_command", { habitId, logDate, count, note }),
+
+  /*──────────────────────────── Working Schedule ────────────────────────────*/
+  createScheduleBlock: (input: {
+    dayOfWeek: number;
+    startTime: string;
+    endTime: string;
+    title: string;
+    topic?: string;
+    blockType?: string;
+    color?: string;
+    location?: string;
+  }) => call<ScheduleBlock>("create_schedule_block_command", { input }),
+  updateScheduleBlock: (input: Omit<ScheduleBlock, "createdAt">) =>
+    call<ScheduleBlock>("update_schedule_block_command", { input }),
+  deleteScheduleBlock: (id: string) => call<void>("delete_schedule_block_command", { id }),
+  listScheduleBlocks: () => call<ScheduleBlock[]>("list_schedule_blocks_command", {}),
 };

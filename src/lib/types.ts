@@ -267,3 +267,18 @@ export interface HabitWithStats {
   bestStreak: number;
   logs: HabitLog[];
 }
+
+export type ScheduleBlockType = "study" | "work" | "focus" | "break" | "other";
+
+export interface ScheduleBlock {
+  id: string;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  title: string;
+  topic: string;
+  blockType: ScheduleBlockType;
+  color: string;
+  location: string;
+  createdAt: string;
+}

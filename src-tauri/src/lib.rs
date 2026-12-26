@@ -10,6 +10,7 @@ mod habits;
 mod notes;
 mod recurrence;
 mod reminders;
+mod schedule;
 mod settings;
 mod state;
 mod task;
@@ -156,6 +157,10 @@ pub fn run() {
             commands::habits::delete_habit_command,
             commands::habits::list_habits_command,
             commands::habits::log_habit_command,
+            commands::schedule::create_schedule_block_command,
+            commands::schedule::update_schedule_block_command,
+            commands::schedule::delete_schedule_block_command,
+            commands::schedule::list_schedule_blocks_command,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
