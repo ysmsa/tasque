@@ -8,6 +8,16 @@ All data is stored exclusively in a local SQLite database on your device.
 > **Status:** Phase 1 (Foundation), Phase 2 (Tasks, Calendar, Tray & Reminders), and Phase 3 (Markdown Notes with FTS5/Backlinks & Habits) are implemented.
 
 ---
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/869a0da8-e3f1-44bb-9541-812e68e4f581" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/a0986099-a9de-48f2-9c54-f8683c8a4310" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/39172c8e-d7a9-4e5c-8e1e-2d20a4b5da55" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/60efdaa8-0cf6-42ff-923c-41aa4a0f2619" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/1d1d62ff-6433-4508-8ef0-563fca94e160" />
+
 
 ## What Works Today
 
