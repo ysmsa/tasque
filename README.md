@@ -8,15 +8,18 @@ All data is stored exclusively in a local SQLite database on your device.
 > **Status:** Phase 1 (Foundation), Phase 2 (Tasks, Calendar, Tray & Reminders), and Phase 3 (Markdown Notes with FTS5/Backlinks & Habits) are implemented.
 
 ---
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/869a0da8-e3f1-44bb-9541-812e68e4f581" />
 
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/a0986099-a9de-48f2-9c54-f8683c8a4310" />
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/d9934446-3c44-4b51-8742-e437680e3d63" />
 
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/39172c8e-d7a9-4e5c-8e1e-2d20a4b5da55" />
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/a245943c-1964-4233-ad4d-690a2432c1d5" />
 
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/60efdaa8-0cf6-42ff-923c-41aa4a0f2619" />
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/c808f063-1b7c-4d2d-8057-8fd732487061" />
 
-<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/1d1d62ff-6433-4508-8ef0-563fca94e160" />
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/9379bab3-36d8-44bc-bf36-f160392c1e74" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/d6fe072e-de4e-4c8e-be8d-4aa6e9ac8d12" />
+
+<img width="1282" height="852" alt="image" src="https://github.com/user-attachments/assets/99a41164-f098-4769-b271-45ff54f89c31" />
 
 
 ## What Works Today
